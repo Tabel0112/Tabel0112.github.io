@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A walkthrough of Semester’s course planner, captured from the actual app using fictional coursework.">
+  <title>Semester · Course planner walkthrough</title>
+  <style>
+    :root { color-scheme: light; --paper:#f5f5f0; --ink:#152723; --muted:#445954; --line:#d5ded8; --teal:#145b49; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 system-ui,sans-serif; }
+    h1, h2, p, figure { margin:0; }
+    .wrap { width:min(100% - 2rem, 73rem); margin-inline:auto; }
+    header { border-bottom:1px solid var(--line); }
+    header .wrap { min-height:3.65rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    header strong { letter-spacing:-.025em; }
+    a { color:var(--teal); text-underline-offset:.2em; }
+    :focus-visible { outline:3px solid #a35d1a; outline-offset:3px; }
+    main { padding-block:clamp(1.5rem,4vw,3rem); }
+    h1 { font-size:clamp(2.15rem,5vw,3.65rem); line-height:1.05; letter-spacing:-.06em; }
+    .intro { max-width:44rem; color:var(--muted); margin-top:.75rem; }
+    .steps { display:flex; flex-wrap:wrap; gap:.55rem; margin-block:1.5rem 1rem; }
+    .steps[hidden] { display:none; }
+    .steps button { background:#fff; color:var(--teal); border:1px solid var(--line); border-radius:.45rem; padding:.53rem .85rem; font:inherit; font-weight:680; cursor:pointer; }
+    .steps button:hover { border-color:var(--teal); }
+    .steps button[aria-pressed="true"] { color:#fff; background:var(--teal); border-color:var(--teal); }
+    article { padding:clamp(.85rem,2vw,1.25rem); border:1px solid var(--line); border-radius:.8rem; background:#fff; }
+    h2 { font-size:clamp(1.1rem,2vw,1.45rem); letter-spacing:-.025em; }
+    article p { margin:.22rem 0 .9rem; color:var(--muted); }
+    figure a { display:block; }
+    figure img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:.45rem; }
+    figcaption { margin-top:.35rem; font-size:.85rem; color:var(--muted); }
+    article + article { margin-top:1rem; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><strong>Semester</strong><a href="/#semester">Back to portfolio</a></div></header>
+  <main class="wrap">
+    <h1>Course planner walkthrough</h1>
+    <p class="intro">See how Semester handles two sources that disagree about a deadline. These screens were captured from the pre-Workbench app running with fictional coursework in a separate SQLite database.</p>
+    <nav class="steps" aria-label="Walkthrough steps" hidden>
+      <button type="button" aria-controls="dashboard" aria-pressed="true">Find the conflict</button>
+      <button type="button" aria-controls="evidence" aria-pressed="false">Read the sources</button>
+      <button type="button" aria-controls="confirmed" aria-pressed="false">Confirm the date</button>
+    </nav>
+    <article id="dashboard">
+      <h2>Find the conflict</h2>
+      <p>Semester flags the assignment for review when its sources give different dates.</p>
+      <figure><a href="/semester-demo/dashboard.webp"><img src="/semester-demo/dashboard.webp" alt="Semester’s review queue showing a fictional assignment with a deadline conflict."></a><figcaption>Open the screenshot for a full-size view.</figcaption></figure>
+    </article>
+    <article id="evidence">
+      <h2>Read the sources</h2>
+      <p>Open the assignment to compare the earlier deadline with the later extension in the source evidence.</p>
+      <figure><a href="/semester-demo/evidence.webp"><img src="/semester-demo/evidence.webp" alt="Semester’s assignment details showing both source excerpts and the suggested extended date."></a><figcaption>Open the screenshot for a full-size view.</figcaption></figure>
+    </article>
+    <article id="confirmed">
+      <h2>Confirm the date</h2>
+      <p>Confirm the suggested date. Semester updates the assignment and records the decision in its deadline history.</p>
+      <figure><a href="/semester-demo/confirmed.webp"><img src="/semester-demo/confirmed.webp" alt="The same assignment after the new deadline was confirmed in Semester."></a><figcaption>Open the screenshot for a full-size view.</figcaption></figure>
+    </article>
+  </main>
+  <script>
+    const steps = document.querySelector('.steps');
+    const buttons = [...steps.querySelectorAll('button')];
+    function show(selected) {
+      for (const button of buttons) {
+        const active = button === selected;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+      }
+    }
+    for (const button of buttons) button.addEventListener('click', () => show(button));
+    show(buttons[0]);
+    steps.hidden = false;
+  </script>
+</body>
+</html>
